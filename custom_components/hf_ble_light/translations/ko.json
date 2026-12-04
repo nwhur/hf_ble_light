@@ -1,0 +1,70 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HF BLE Light 설정",
+        "description": "com.hf.ble_light APK 역설계 기반 BLE 광고 조명 장치를 추가합니다.",
+        "data": {
+          "name": "조명 이름",
+          "adapter_mac": "블루투스 어댑터",
+          "device_id": "기기 ID (기존 ID 입력 또는 자동 생성 값으로 페어링)",
+          "group_index": "그룹 번호 (1~15)",
+          "protocol_mode": "프로토콜 모드",
+          "transport_mode": "전송 방식",
+          "esphome_service": "ESPHome 서비스명 (esphome 모드용)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "동일한 어댑터, 기기 ID, 그룹 번호 조합이 이미 등록되어 있습니다."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HF BLE Light 옵션",
+        "data": {
+          "adapter_mac": "블루투스 어댑터",
+          "device_id": "기기 ID",
+          "group_index": "그룹 번호 (1~15)",
+          "protocol_mode": "프로토콜 모드",
+          "transport_mode": "전송 방식",
+          "esphome_service": "ESPHome 서비스명 (esphome 모드용)",
+          "repeats": "송출 반복 횟수",
+          "step_duration_ms": "스텝 지속 시간 (ms)",
+          "min_kelvin": "최소 색온도 (전구색, K)",
+          "max_kelvin": "최대 색온도 (주광색, K)",
+          "min_brightness_pct": "최소 밝기 (%)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "protocol_mode": {
+      "options": {
+        "hf": "HF (HFKJ 단일 패킷)",
+        "hf_v0": "HF + V0 (APK Type 1 호환)",
+        "hf_deli16": "HF + Deli16 (APK Type 2 호환)",
+        "hf_ftd": "HF + FTD (APK Type 3 호환)",
+        "ec": "EC (APK Type 4)"
+      }
+    },
+    "transport_mode": {
+      "options": {
+        "mgmt": "BlueZ Kernel MGMT (권장 - Realtek 안정성)",
+        "legacy_hci": "Legacy HCI (0x2006/0x2008/0x200A)",
+        "esphome": "ESPHome 프록시 직접 송출 (ble_adv_tx 서비스)"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "pair": {
+        "name": "페어링 (Pair)"
+      },
+      "unpair": {
+        "name": "페어링 해제 (Unpair)"
+      }
+    }
+  }
+}

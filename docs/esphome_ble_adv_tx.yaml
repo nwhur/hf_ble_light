@@ -1,0 +1,46 @@
+# ESPHome Bluetooth 프록시 YAML에 아래 api: services: 블록을 추가한 뒤
+# ESPHome Device Builder에서 Install -> Wirelessly(OTA)로 업로드하세요.
+#
+# 주의: 기존 YAML에 이미 `api:` 섹션이 있다면 `api:`를 중복 작성하지 말고
+# 그 아래에 `services:` 항목만 병합하세요.
+# (esp32_ble_tracker 또는 bluetooth_proxy가 이미 활성화되어 있어야 합니다.)
+
+api:
+  services:
+    - service: ble_adv_tx
+      variables:
+        raw_hex: string
+        duration_ms: int
+      then:
+        - lambda: |-
+            std::vector<uint8_t> raw;
+            raw.reserve(raw_hex.size() / 2);
+            auto hex_val = [](char c) -> uint8_t {
+              if (c >= '0' && c <= '9') return c - '0';
+              if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+              if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+              return 0;
+            };
+            for (size_t i = 0; i + 1 < raw_hex.size(); i += 2) {
+              raw.push_back((hex_val(raw_hex[i]) << 4) | hex_val(raw_hex[i + 1]));
+            }
+            if (raw.empty() || raw.size() > 31) {
+              ESP_LOGW("ble_adv_tx", "Invalid raw_hex length: %d", (int) raw.size());
+              return;
+            }
+            esp_ble_gap_stop_advertising();
+            esp_ble_gap_config_adv_data_raw(raw.data(), raw.size());
+        - delay: 15ms
+        - lambda: |-
+            static esp_ble_adv_params_t adv_params{};
+            adv_params.adv_int_min = 0x0020;
+            adv_params.adv_int_max = 0x0020;
+            adv_params.adv_type = ADV_TYPE_IND;
+            adv_params.own_addr_type = BLE_ADDR_TYPE_PUBLIC;
+            adv_params.peer_addr_type = BLE_ADDR_TYPE_PUBLIC;
+            adv_params.channel_map = ADV_CHNL_ALL;
+            adv_params.adv_filter_policy = ADV_FILTER_ALLOW_SCAN_ANY_CON_ANY;
+            esp_ble_gap_start_advertising(&adv_params);
+        - delay: !lambda 'return (duration_ms > 0 ? duration_ms : 200);'
+        - lambda: |-
+            esp_ble_gap_stop_advertising();

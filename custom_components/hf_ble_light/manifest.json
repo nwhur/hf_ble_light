@@ -1,0 +1,11 @@
+{
+  "domain": "hf_ble_light",
+  "name": "HF BLE Light",
+  "after_dependencies": ["bluetooth", "esphome"],
+  "codeowners": ["@nwhur"],
+  "config_flow": true,
+  "documentation": "https://github.com/nwhur/hf_ble_light",
+  "iot_class": "assumed_state",
+  "requirements": ["btsocket"],
+  "version": "0.1.7"
+}

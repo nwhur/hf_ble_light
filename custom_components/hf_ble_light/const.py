@@ -1,0 +1,64 @@
+"""Constants for the HF BLE Light integration."""
+
+from homeassistant.const import Platform
+
+DOMAIN = "hf_ble_light"
+PLATFORMS: list[Platform] = [Platform.LIGHT, Platform.BUTTON]
+
+CONF_ADAPTER_MAC = "adapter_mac"
+CONF_ESPHOME_SERVICE = "esphome_service"
+CONF_DEVICE_ID = "device_id"
+CONF_GROUP_INDEX = "group_index"
+CONF_PROTOCOL_MODE = "protocol_mode"
+CONF_TRANSPORT_MODE = "transport_mode"
+CONF_REPEATS = "repeats"
+CONF_STEP_DURATION_MS = "step_duration_ms"
+CONF_MIN_KELVIN = "min_kelvin"
+CONF_MAX_KELVIN = "max_kelvin"
+CONF_MIN_BRIGHTNESS_PCT = "min_brightness_pct"
+
+PROTO_HF = "hf"
+PROTO_HF_V0 = "hf_v0"
+PROTO_HF_DELI16 = "hf_deli16"
+PROTO_HF_FTD = "hf_ftd"
+PROTO_EC = "ec"
+
+PROTOCOL_MODES = [
+    PROTO_HF,
+    PROTO_HF_V0,
+    PROTO_HF_DELI16,
+    PROTO_HF_FTD,
+    PROTO_EC,
+]
+
+TRANSPORT_MGMT = "mgmt"
+TRANSPORT_LEGACY_HCI = "legacy_hci"
+TRANSPORT_ESPHOME = "esphome"
+
+TRANSPORT_MODES = [
+    TRANSPORT_MGMT,
+    TRANSPORT_LEGACY_HCI,
+    TRANSPORT_ESPHOME,
+]
+
+DEFAULT_GROUP_INDEX = 1
+DEFAULT_PROTOCOL_MODE = PROTO_HF_DELI16
+DEFAULT_TRANSPORT_MODE = TRANSPORT_MGMT
+DEFAULT_ESPHOME_SERVICE = ""
+DEFAULT_REPEATS = 4
+DEFAULT_STEP_DURATION_MS = 250
+DEFAULT_MIN_KELVIN = 2700
+DEFAULT_MAX_KELVIN = 6500
+DEFAULT_MIN_BRIGHTNESS_PCT = 3
+
+EFFECT_NIGHT = "night_light"
+EFFECT_COLD_FULL = "cold_full"
+EFFECT_WARM_FULL = "warm_full"
+EFFECT_NEUTRAL_FULL = "neutral_full"
+
+LIGHT_EFFECTS = [
+    EFFECT_NIGHT,
+    EFFECT_COLD_FULL,
+    EFFECT_WARM_FULL,
+    EFFECT_NEUTRAL_FULL,
+]

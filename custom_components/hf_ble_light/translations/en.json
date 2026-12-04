@@ -1,0 +1,70 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HF BLE Light Setup",
+        "description": "Add a BLE advertising light reverse-engineered from com.hf.ble_light.",
+        "data": {
+          "name": "Light Name",
+          "adapter_mac": "Bluetooth Adapter",
+          "device_id": "Device ID (enter existing ID or use generated ID to pair)",
+          "group_index": "Group Index (1-15)",
+          "protocol_mode": "Protocol Mode",
+          "transport_mode": "Transport Mode",
+          "esphome_service": "ESPHome Service Name (for esphome mode)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This adapter, device ID, and group index combination is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HF BLE Light Options",
+        "data": {
+          "adapter_mac": "Bluetooth Adapter",
+          "device_id": "Device ID",
+          "group_index": "Group Index (1-15)",
+          "protocol_mode": "Protocol Mode",
+          "transport_mode": "Transport Mode",
+          "esphome_service": "ESPHome Service Name (for esphome mode)",
+          "repeats": "Transmission Repeats",
+          "step_duration_ms": "Step Duration (ms)",
+          "min_kelvin": "Minimum Color Temp (Warm, K)",
+          "max_kelvin": "Maximum Color Temp (Cold, K)",
+          "min_brightness_pct": "Minimum Brightness (%)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "protocol_mode": {
+      "options": {
+        "hf": "HF (HFKJ single packet - recommended)",
+        "hf_v0": "HF + V0 (APK Type 1)",
+        "hf_deli16": "HF + Deli16 (APK Type 2)",
+        "hf_ftd": "HF + FTD (APK Type 3)",
+        "ec": "EC (APK Type 4)"
+      }
+    },
+    "transport_mode": {
+      "options": {
+        "mgmt": "BlueZ Kernel MGMT (recommended)",
+        "legacy_hci": "Legacy HCI (0x2006/0x2008/0x200A)",
+        "esphome": "ESPHome Proxy Direct TX (ble_adv_tx service)"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "pair": {
+        "name": "Pair"
+      },
+      "unpair": {
+        "name": "Unpair"
+      }
+    }
+  }
+}
